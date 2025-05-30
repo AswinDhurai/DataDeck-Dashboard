@@ -1,0 +1,13 @@
+<div class="vz:flex vz:text-regular vz:gap-1 vz:button-text">
+  <p data-testid="download-progress-label" v-if="label">
+    {{ label }}
+  </p>
+
+  <p data-testid="download-progress" v-if="isDownloadMode">
+    {{ downloadedSlides }} / {{ selectedSlides }}
+  </p>
+
+  <p data-testid="slide-progress" v-else>
+    {{ selectedSlides }} / {{ totalSlides }}
+  </p>
+</div>

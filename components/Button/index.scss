@@ -1,0 +1,132 @@
+.file-input {
+    display: none; /* Hides the default file input */
+}
+
+.file-label {
+    display: inline-block;
+}
+
+ /* button.css */
+
+ @layer utilities {
+  /* Primary Button */
+  .vz\:btn-primary {
+    @apply vz:rounded-[4px] vz:px-[16px] vz:py-[8px] vz:button-text;
+    @apply vz:bg-button-primary vz:text-regular-inverse;
+
+    &:hover {
+      @apply vz:bg-button-hover;
+    }
+    &:active {
+      @apply vz:bg-button-pressed;
+    }
+    &.disabled {
+      @apply vz:bg-button-disabled vz:text-text-disabled;
+    }
+  }
+
+  /* Secondary Button */
+  .vz\:btn-secondary {
+    @apply vz:rounded-[4px] vz:px-[16px] vz:py-[8px] vz:button-text;
+    @apply vz:border-1 vz:border-border-active vz:text-active;
+
+    &:hover {
+      @apply vz:bg-button-hover vz:text-regular-inverse vz:border-border-hover;
+    }
+
+    &:active {
+      @apply vz:bg-button-pressed vz:border-button-pressed vz:text-regular-inverse;
+    }
+
+    &.disabled {
+      @apply vz:bg-button-disabled vz:text-text-disabled vz:border-button-disabled;
+    }
+  }
+
+  /* Tertiary Button */
+  .vz\:btn-tertiary {
+    @apply vz:rounded-[4px] vz:px-[16px] vz:py-[8px] vz:button-text;
+    @apply vz:text-active;
+
+    &:hover {
+      @apply vz:bg-button-tertiary-hover;
+    }
+
+    &:active {
+      @apply vz:bg-button-pressed vz:text-regular-inverse;
+    }
+
+    &.disabled {
+      @apply vz:bg-button-disabled vz:text-text-disabled vz:border-button-disabled;
+    }
+  }
+}
+
+/* icon-button.css */
+
+@layer utilities {
+    .vz\:btn-icon-secondary {
+        @apply vz:rounded-[4px] vz:leading-[1px] vz:border-1 vz:border-border-regular vz:text-icon-regular;
+        &:hover {
+            @apply vz:text-icon-regular-inverse vz:bg-button-primary vz:border-button-primary;
+        }
+    
+        &:active {
+            @apply vz:bg-button-pressed;
+        }
+    
+        &.disabled {
+            @apply vz:text-icon-disabled vz:bg-button-disabled vz:border-button-disabled;
+        }
+    }
+    
+    .vz\:btn-icon-tertiary {
+        @apply vz:rounded-[4px] vz:leading-[1px] vz:text-icon-regular;
+    
+        &:hover {
+            @apply vz:text-icon-hover;
+        }
+    
+        &:active {
+            @apply vz:text-icon-active vz:bg-[#E3F2FD];
+        }
+    
+        &.disabled {
+            @apply vz:text-icon-disabled vz:bg-button-disabled;
+        }
+    }
+    
+    .vz\:icon-x-small {
+        font-size: 12px;
+    }
+
+    .vz\:icon-small {
+        @apply vz:p-[2px] vz:flex;
+        font-size: 16px;
+    }
+    
+    .vz\:icon-medium {
+        @apply vz:p-[8px];
+        font-size: 24px;
+    }
+    
+    .vz\:icon-large{
+        @apply vz:p-[8px];
+        font-size: 24px;
+    }
+    
+    .vz\:icon-x-large{
+        @apply vz:p-[8px];
+        font-size: 48px;
+    }
+    
+    .vz\:icon-xx-large{
+        @apply vz:p-[10px];
+        font-size: 64px;
+    }
+
+    .vz\:icon-disabled {
+        @apply vz:bg-button-disabled vz:text-text-disabled vz:border-border-disabled;
+    }
+}
+

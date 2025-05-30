@@ -1,0 +1,8 @@
+@theme {
+    --spacing-none: 0;
+    --spacing-small: 4px;
+    --spacing-medium: 8px;
+    --spacing-large: 16px;
+    --spacing-xl: 24px;
+    --spacing-xxl: 32px;
+}

@@ -1,0 +1,27 @@
+<div 
+  :id="uniqueId"
+  class="vz:checkbox-wrapper"
+  :class="{
+    'vz:checkbox-disabled': disabled,
+    'vz:checkbox-checked': modelValue && !indeterminate,
+    'vz:checkbox-indeterminate': indeterminate,
+  }"
+  role="checkbox"
+  :aria-checked="indeterminate ? 'mixed' : modelValue ? 'true' : 'false'"
+  :aria-disabled="disabled ? 'true' : 'false'"
+  tabindex="0"
+  @click="toggleCheck"
+  @keydown.space.prevent="toggleCheck"
+>
+<label 
+  v-if="label"
+  class="vz:checkbox-label" data-testid="checkbox-label-testid"
+  :class="{ 'vz:checkbox-label-disabled': disabled }"
+  :for="uniqueId"
+>
+  {{ label }}
+</label>
+<div class="vz:checkbox-box" data-testid="checkbox-testid"></div>
+<slot />
+</div>
+

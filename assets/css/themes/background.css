@@ -1,0 +1,14 @@
+@theme {
+    --color-primary: #FFFFFF;
+    --color-brand: #006EF8;
+    --color-brand-hover: #2C8AFF;
+    --color-brand-active: #0063DF;
+    --color-brand-pressed: #0063DF;
+    --color-background: #FAFAFA;
+    --color-popup-background: #00000080;
+    --color-disabled: #DADEE2;
+    --color-error: #DB4453;
+    --color-warning: #FF8A65;
+    --color-success: #75A144;
+    --color-informative: #4FC0E8;
+}

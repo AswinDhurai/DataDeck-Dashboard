@@ -1,0 +1,18 @@
+<div class="vz:text-label-01 vz:text-text-error vz:flex vz:flex-col vz:items-center vz:justify-center vz:text-center">
+    <Icon
+      name="mdi:alert-circle-outline"
+      class="vz:text-text-error vz:mb-2"
+      size="70"
+    />
+    <p class="vz:text-label-01">
+      {{ message }}  
+      <a
+        href=""
+        class="vz:text-text-link vz:underline vz:cursor-pointer vz:hover:text-text-active"
+        @click.prevent="handleRetry"
+      >
+        try again
+      </a>
+    </p>
+  </div>
+  

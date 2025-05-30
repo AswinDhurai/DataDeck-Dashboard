@@ -1,0 +1,5 @@
+<div class="vz:sub-headline">
+  <p v-if="displayStatus === 'Downloading'" class="vz:text-subdued">{{ displayStatus }}</p>
+  <p v-else-if="displayStatus === 'Completed'" class="vz:text-active">{{ displayStatus }}</p>
+  <p v-else class="vz:text-error">{{ displayStatus }}</p>
+</div>

@@ -1,0 +1,15 @@
+<div>
+  <div v-if="status === 'loading'" class="vz:flex vz:flex-col vz:items-center vz:h-40 vz:space-y-3 vz:text-text-disabled ">
+    <div role="status" class="vz:animate-spin vz:rounded-full vz:h-10 vz:w-10 vz:border-t-2 vz:border-border-disabled vz:border-solid vz:mb-4 "></div>
+    <div class="vz:text-center">
+      <p class="vz:font-label-01">Loading ...</p>
+      <p>Please wait</p>
+    </div>
+  </div>
+
+  <DataLoadError v-else-if="status === 'error'" />
+
+  <div v-else-if="status === 'success'">
+    <slot />
+  </div>
+</div>

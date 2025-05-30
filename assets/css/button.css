@@ -1,0 +1,74 @@
+@layer utilities {
+  /* Primary Button */
+  .vz\:btn-primary {
+    @apply vz:rounded-[4px] vz:px-[16px] vz:py-[8px] vz:button-text;
+    @apply vz:bg-button-primary vz:text-regular-inverse;
+
+    &:hover {
+      @apply vz:bg-button-hover;
+    }
+    &:active {
+      @apply vz:bg-button-pressed;
+    }
+    &.disabled {
+      @apply vz:bg-button-disabled vz:text-text-disabled;
+    }
+  }
+
+  /* Secondary Button */
+  .vz\:btn-secondary {
+    @apply vz:rounded-[4px] vz:px-[16px] vz:py-[8px] vz:button-text;
+    @apply vz:border-1 vz:border-border-active vz:text-active;
+
+    &:hover {
+      @apply vz:bg-button-hover vz:text-regular-inverse vz:border-border-hover;
+    }
+
+    &:active {
+      @apply vz:bg-button-pressed vz:border-button-pressed vz:text-regular-inverse;
+    }
+
+    &.disabled {
+      @apply vz:bg-button-disabled vz:text-text-disabled vz:border-button-disabled;
+    }
+  }
+
+  /* Tertiary Button */
+  .vz\:btn-tertiary {
+    @apply vz:rounded-[4px] vz:px-[16px] vz:py-[8px] vz:button-text;
+    @apply vz:text-active;
+
+    &:hover {
+      @apply vz:bg-button-tertiary-hover;
+    }
+
+    &:active {
+      @apply vz:bg-button-pressed vz:text-regular-inverse;
+    }
+
+    &.disabled {
+      @apply vz:bg-button-disabled vz:text-text-disabled vz:border-button-disabled;
+    }
+  }
+
+  .vz\:dropdown {
+    @apply vz:rounded-[4px] vz:button-text;
+    @apply vz:border-1 vz:border-border-active vz:text-active;
+  }
+  .vz\:dropdown-option {
+    @apply vz:rounded-[4px] vz:px-[16px] vz:py-[8px] vz:button-text vz:text-center;
+    /* @apply vz:border-1 vz:border-border-active vz:text-active; */
+
+    &:hover {
+      @apply vz:bg-button-hover vz:text-regular-inverse vz:border-border-hover vz:cursor-default;
+    }
+
+    &:active {
+      @apply vz:bg-button-pressed vz:border-button-pressed vz:text-regular-inverse;
+    }
+
+    &.disabled {
+      @apply vz:bg-button-disabled vz:text-text-disabled vz:border-button-disabled;
+    }
+  }
+}

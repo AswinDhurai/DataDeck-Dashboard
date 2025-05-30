@@ -1,0 +1,12 @@
+@theme {
+    --color-icon-regular: #586C7C;
+    --color-icon-regular-inverse:#FFFFFF;
+    --color-icon-hover:#102332;
+    --color-icon-hover-inverse:#2C8AFF;
+    --color-icon-active:#0063DF;
+    --color-icon-disabled:#81919D;
+    --color-icon-error:#DB4453;
+    --color-icon-warning:#FF8A65;
+    --color-icon-success:#75A144;
+    --color-icon-informative:#4FC0E8;
+}

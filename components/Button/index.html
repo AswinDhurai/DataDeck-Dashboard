@@ -1,0 +1,44 @@
+
+
+
+<!-- -------------- UPLOAD BUTTON --------------- -->
+  <div v-if="buttonAction === 'upload'">
+    <input
+      type="file"
+      id="file-upload"
+      class="file-input"
+      :disabled="disabled"
+      @change="handleChange"
+    />
+    <label
+      for="file-upload"
+      class="file-label"
+      :class="[`vz:btn-${setButtonVariant}`, setButtonType === 'icon' ? `vz:${setIconButtonSize}` : '', disabled ? 'vz:icon-disabled vz:pointer-events-none' : '']">
+      <BaseIcon
+        v-if="setButtonType === 'icon'"
+        :iconName="setIconButtonValue"
+        :fallBackIconName="'fc:fallback-button-icon'"
+      />
+      <slot v-else>upload</slot>
+    </label>
+  </div>
+
+<!-- ------------------- NORMAL BUTTON -------------------- -->
+  <button
+    v-if="buttonAction === 'click'"
+    :class="[
+      `vz:btn-${setButtonVariant}`, 
+      setButtonType === 'icon' ? `vz:${setIconButtonSize}` : '', disabled ? 'disabled' : '']"
+    :disabled="disabled"
+    v-bind="$attrs"
+    @click="$emit('click')">
+    <BaseIcon
+      v-bind="$attrs"
+      v-if="setButtonType === 'icon'"
+      :iconName="setIconButtonValue"
+      :iconSize="'small'"
+      :fallBackIconName="'fc:fallback-button-icon'"
+    />
+    <slot v-else>Click</slot>
+  </button>
+

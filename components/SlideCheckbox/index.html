@@ -1,0 +1,49 @@
+<!-- <div class="vz:relative vz:w-full vz:h-full vz:rounded-sm">
+
+  <ChartComponent data-testid="chart-testid"
+    :options="props.options"
+    :chart-id="props.chartId"
+    class="vz:w-full vz:h-full vz:pointer-events-none"
+  />
+
+
+  <div
+    class="vz:absolute vz:inset-0 vz:z-10"
+    @click="toggleChecked"
+  ></div>
+
+
+  <CheckBox data-testid="checkbox-testid"
+    v-model="internalChecked"
+    v-bind="attrs"
+    class="vz:absolute vz:top-0 vz:right-0 vz:z-20"
+    @click.stop
+  />
+</div> -->
+
+  <div
+    class=" vz:rounded-xl vz:transition-all "
+    :class="{ 'vz:border-8 vz:border-border-hover ': internalChecked, 'vz:border-8 vz:border-gray-300 vz:hover:border-black': !internalChecked }"
+  >
+    <!-- Chart with pointer-events disabled -->
+    <ChartComponent
+      data-testid="chart-testid"
+      :options="props.options"
+      :chart-id="props.chartId"
+      class="vz:w-full vz:h-full vz:pointer-events-none"
+    />
+
+    <!-- Click layer (captures clicks for toggle) -->
+    <div
+      class="vz:absolute vz:inset-0 vz:z-10"
+      @click="toggleChecked"
+    ></div>
+
+    <!-- Hidden Checkbox (functionality preserved) -->
+    <CheckBox
+      data-testid="checkbox-testid"
+      v-model="internalChecked"
+      v-bind="attrs"
+      class="vz:invisible"
+    />
+  </div>

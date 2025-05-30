@@ -1,0 +1,12 @@
+<div class="vz:flex">
+  <div class="vz:text-regular vz:rounded-radius-small vz:p-4 vz:shadow-lg vz:flex vz:flex-col vz:gap-2">
+    <div class="vz:flex vz:flex-col vz:gap-1">
+      <p data-testid="modal-title" class="vz:headline">{{ fallbackTitle }}</p>
+      <p data-testid="modal-subtitle" class="vz:label-02">{{ fallbackSubtitle }}</p>
+    </div>
+    <div class="vz:flex vz:justify-end vz:gap-2">
+      <Button data-testid="cancel-button" @click="onCancel" variant="secondary">No</Button>
+      <Button data-testid="confirm-button" @click="onConfirm" variant="primary">Yes</Button>
+    </div>
+  </div>
+</div>

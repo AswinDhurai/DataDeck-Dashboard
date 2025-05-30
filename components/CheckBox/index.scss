@@ -1,0 +1,74 @@
+@layer utilities {
+  /* ---------- Base Wrapper ---------- */
+  .vz\:checkbox-wrapper {
+    @apply vz:inline-flex vz:items-center vz:gap-1 vz:cursor-pointer vz:select-none vz:outline-none vz:text-regular;
+  }
+
+  .vz\:checkbox-disabled {
+    @apply vz:cursor-not-allowed vz:opacity-50;
+  }
+
+  .vz\:checkbox-focused {
+    @apply vz:ring-2 vz:ring-black vz:ring-offset-1;
+  }
+
+  /* ---------- Base Checkbox Box ---------- */
+  .vz\:checkbox-box {
+    @apply vz:w-5 vz:h-5 vz:rounded vz:border-2 vz:border-black 
+      vz:relative vz:flex vz:items-center vz:justify-center vz:transition-all vz:duration-150;
+  }
+
+  /* ---------- Checked State ---------- */
+  /* Checkbox filled black with white tick */
+  .vz\:checkbox-checked .vz\:checkbox-box {
+    @apply vz:bg-black vz:border-black vz:text-regular;
+  }
+
+  .vz\:checkbox-checked .vz\:checkbox-box::after {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translate(-1px, -1px); /* ← moved slightly */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-origin: center;
+    translate: -50% -50%;
+  }
+
+  /* ---------- Indeterminate State ---------- */
+  /* Checkbox filled black with white dash */
+  .vz\:checkbox-indeterminate .vz\:checkbox-box {
+    @apply vz:bg-black vz:border-black;
+  }
+
+  .vz\:checkbox-indeterminate .vz\:checkbox-box::after {
+    content: '';
+    display: block;
+    width: 12px;
+    height: 2px;
+    background-color: white;
+    border-radius: 1px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* ---------- Unchecked State ---------- */
+  .vz\:checkbox-wrapper:not(.vz\:checkbox-checked):not(.vz\:checkbox-indeterminate) .vz\:checkbox-box {
+    @apply vz:bg-white vz:border-black;
+  }
+
+  /* ---------- Label ---------- */
+  .vz\:checkbox-label {
+    @apply vz:cursor-pointer vz:button-text;
+  }
+
+  .vz\:checkbox-label-disabled {
+    @apply vz:text-gray-500;
+  }
+}

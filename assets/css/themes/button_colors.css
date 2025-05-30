@@ -1,0 +1,7 @@
+@theme{
+    --color-button-primary: #006EF8;
+    --color-button-hover: #2C8AFF;
+    --color-button-tertiary-hover: #E3F2FD;
+    --color-button-pressed: #0063DF;
+    --color-button-disabled: #DADEE2;
+}

@@ -1,0 +1,7 @@
+@theme {
+    --radius-none: 0;
+    --radius-small: 4px;
+    --radius-medium: 8px;
+    --radius-large: 16px;
+    --radius-xl: 32px;
+}

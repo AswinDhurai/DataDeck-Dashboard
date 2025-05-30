@@ -1,0 +1,14 @@
+@import "tailwindcss" prefix(vz);
+@import "./themes/background.css";
+@import "./themes/border-radius.css";
+@import "./themes/border.css";
+@import "./themes/button_colors.css";
+@import "./themes/icon.css";
+@import "./themes/spacing.css";
+@import "./themes/text.css";
+@import "./button.css";
+@import "./icon-button.css";
+@import "./font/small_font.css";
+@import "../../components/Button/index.scss";
+@import "../../components/CheckBox/index.scss";
+

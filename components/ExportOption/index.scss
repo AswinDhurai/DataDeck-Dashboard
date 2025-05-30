@@ -1,0 +1,24 @@
+@layer utilities {
+  // Dropdown button
+  .vz\:dropdown {
+    @apply vz:rounded-[4px] vz:button-text;
+    @apply vz:border-1 vz:border-border-active vz:text-active;
+  }
+
+  //Dropdown options
+  .vz\:dropdown-option {
+    @apply vz:rounded-[4px] vz:px-[16px] vz:py-[8px] vz:button-text vz:text-center;
+
+    &:hover {
+      @apply vz:bg-button-hover vz:text-regular-inverse vz:border-border-hover vz:cursor-default;
+    }
+
+    &:active {
+      @apply vz:bg-button-pressed vz:border-button-pressed vz:text-regular-inverse;
+    }
+
+    &.disabled {
+      @apply vz:bg-button-disabled vz:text-text-disabled vz:border-button-disabled;
+    }
+  }
+}

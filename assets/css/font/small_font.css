@@ -1,0 +1,47 @@
+/* Typography Utilities with Font Families */
+
+/* Titles use Montserrat vz:font-['Montserrat'] */
+@utility large-title {
+  @apply vz:text-[103px] vz:font-[600] vz:leading-[160px] vz:tracking-[-1.03px] ;
+}
+
+@utility title-01 {
+  @apply vz:text-[64px] vz:font-[400] vz:leading-[104px] vz:tracking-[-0.5px];
+}
+
+@utility title-02 {
+  @apply vz:text-[39px] vz:font-[600] vz:leading-[64px] vz:tracking-[-0.3px];
+}
+
+@utility title-03 {
+  @apply vz:text-[24px] vz:font-[600] vz:leading-[40px] vz:tracking-[0px];
+}
+
+@utility headline {
+  @apply vz:text-[15px] vz:font-[600] vz:leading-[24px] vz:tracking-[0.15px];
+}
+
+/* Body and Label use Mullish vz:font-['Mullish'] */
+@utility body {
+  @apply vz:text-[15px] vz:font-[400] vz:leading-[24px] vz:tracking-[0px];
+}
+
+@utility button-text {
+  @apply vz:text-[15px] vz:font-[600] vz:leading-[16px] vz:tracking-[0px];
+}
+
+@utility sub-headline {
+  @apply vz:text-[13px] vz:font-[600] vz:leading-[20px] vz:tracking-[0.13px];
+}
+
+@utility label-01 {
+  @apply vz:text-[13px] vz:font-[400] vz:leading-[20px] vz:tracking-[0px];
+}
+
+@utility label-01-bold {
+  @apply vz:text-[11px] vz:font-[700] vz:leading-[16px] vz:tracking-[0px];
+}
+
+@utility label-02 {
+  @apply vz:text-[11px] vz:font-[400] vz:leading-[16px] vz:tracking-[0px];
+}

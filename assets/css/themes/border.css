@@ -1,0 +1,16 @@
+@theme{
+    --color-border-regular: #173349;
+    --color-border-subdued: #586C7C;
+    --color-border-hover: #2C8AFF;
+    --color-border-active: #0063DF;
+    --color-border-pressed: #0063DF;
+    --color-border-disabled: #81919D;
+    --color-border-divider: #DADEE2;
+    --color-border-error: #DB4453;
+    --color-border-warning: #FF8A65;
+    --color-border-success: #75A144;
+    --color-border-informative: #4FC0E8;
+}
+
+
+

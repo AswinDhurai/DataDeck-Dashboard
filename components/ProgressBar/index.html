@@ -1,0 +1,19 @@
+<!-- Outer shell  -->
+<div class="
+    vz:h-[9px] 
+    vz:rounded-xl 
+    vz:border-2 
+    vz:border-border-divider
+    vz:flex
+    vz:items-center"
+    ref="outerBar">
+    <!-- Filler -->
+    <div class="
+        vz:h-[5px]
+        vz:rounded-xl
+        "
+        :class="[(barColor === 'success') ? 'vz:bg-success' : 'vz:bg-error']"
+        :style="{ width: `${barWidth}px`}"
+        data-testid="fillBar">
+    </div>
+</div>

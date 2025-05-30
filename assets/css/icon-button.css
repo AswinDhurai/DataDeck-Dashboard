@@ -1,0 +1,57 @@
+@layer utilities {
+    .vz\:btn-icon-secondary {
+        @apply vz:rounded-[4px] vz:leading-[1px] vz:border-1 vz:border-border-regular vz:text-icon-regular;
+        &:hover {
+            @apply vz:text-icon-regular-inverse vz:bg-button-primary vz:border-button-primary;
+        }
+    
+        &:active {
+            @apply vz:bg-button-pressed;
+        }
+    
+        &:disabled {
+            @apply vz:text-icon-disabled vz:bg-button-disabled vz:border-button-disabled;
+        }
+    }
+    
+    .vz\:btn-icon-tertiary {
+        @apply vz:rounded-[4px] vz:leading-[1px] vz:text-icon-regular;
+    
+        &:hover {
+            @apply vz:text-icon-hover;
+        }
+    
+        &:active {
+            @apply vz:text-icon-active vz:bg-[#E3F2FD];
+        }
+    
+        &:disabled {
+            @apply vz:text-icon-disabled vz:bg-button-disabled;
+        }
+    }
+    
+    .vz\:icon-small {
+        @apply vz:p-[2px] vz:flex;
+    }
+    
+    .vz\:icon-medium {
+        @apply vz:p-[8px];
+        font-size: 24px;
+    }
+    
+    .vz\:icon-large{
+        @apply vz:p-[8px];
+        font-size: 24px;
+    }
+    
+    .vz\:icon-x-large{
+        @apply vz:p-[8px];
+        font-size: 48px;
+    }
+    
+    .vz\:icon-xx-large{
+        @apply vz:p-[10px];
+        font-size: 64px;
+    }
+}
+

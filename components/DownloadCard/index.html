@@ -1,0 +1,39 @@
+<div class="vz:flex vz:flex-col vz:gap-1 vz:p-4 vz:rounded-radius-small vz:shadow-lg vz:bg-white vz:w-fit">
+    <div class="vz:flex vz:items-center vz:justify-between vz:gap-15">
+      <div>
+        <p data-testid="download-title" class="vz:headline">{{ props.title }}</p>
+      </div>
+
+      <div >
+      <!-- Show retry button only when status is failed -->
+        <Button v-if="status === Status.Failed"   
+        data-testid="retry-icon"
+        class="vz:text-regular"
+        @click="onRetry"
+        :buttonType="'icon'"
+        :buttonVariant="'tertiary'"
+        buttonAction="click"
+      >mdi:replay</Button>
+        
+        <!-- Always show cancel button -->
+        <Button
+          data-testid="cancel-icon"
+          class="vz:text-regular"
+          @click="onCancel"
+          :buttonType="'icon'"
+          :buttonVariant="'tertiary'"
+          buttonAction="click"
+        >mdi:close</Button>
+      </div>
+    </div>
+
+    <div class="vz:flex">
+      <DownloadStatus :status="props.status" />
+    </div>
+
+    <div class="vz:flex vz:flex-row vz:gap-3 vz:items-center">
+      <ProgressBar v-if="status === Status.Failed" progressColor="ProgressColorValue.Error" data-testid="progress-bar" class="vz:w-[80%]" />
+      <ProgressBar v-else data-testid="progress-bar" class="vz:w-[80%]" />
+      <DownloadProgress data-testid="download-progress" :isDownloadMode="true" />
+    </div>
+  </div>

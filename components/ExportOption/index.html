@@ -1,0 +1,24 @@
+<div ref="dropdownRef" class="vz:absolute">
+  <Button 
+    data-testid="export-button"
+    :buttonType="'normal'"
+    :variant="'primary'"
+    :disabled="isDisabled"
+    @click="toggleDropdown"
+  >Export</Button>
+
+  <ul
+    data-testid="export-dropdown"
+    v-if="isOpen" 
+    class="vz:dropdown"
+  >
+    <li
+      v-for="(option, index) in exportOptions"
+      :key="option.value"
+      @click="selectOption(option.value)"
+      class="vz:dropdown-option"
+      :data-testid="`export-option-${index}`"
+    >{{ option.label }}</li>
+
+  </ul>
+</div>

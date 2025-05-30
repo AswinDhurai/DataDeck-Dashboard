@@ -1,0 +1,12 @@
+@theme {
+    --color-regular: #173349;
+    --color-subdued:#586C7C;
+    --color-text-disabled:#81919D;
+    --color-link:#006EF8;
+    --color-active:#0063DF;
+    --color-regular-inverse:#FFFFFF;
+    --color-error:#DB4453;
+    --color-warning:#FF8A65;
+    --color-success: #75A144;
+    --color-informative:#4FC0E8;
+}

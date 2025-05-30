@@ -1,0 +1,6 @@
+<div :id="props.chartId" ref="chartContainer" 
+  class="vz:w-full vz:h-full vz:flex 
+  vz:items-center vz:justify-center vz:text-regular vz:rounded-lg" 
+  data-testid="chart-testid">
+  <p v-if="fallbackMessage" data-testid="chart-fallback">{{ fallbackMessage }}</p>
+</div>
