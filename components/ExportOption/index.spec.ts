@@ -121,4 +121,22 @@ describe('ExportOption Component', () => {
     const wrapper = await mountComponent()
     expect(wrapper.find('[data-testid="export-dropdown"]').exists()).toBe(false)
   })
+
+  it('disables the Export button and blocks dropdown when isDisabled is true', async () => {
+    const wrapper = await mountComponent({ isDisabled: true })
+    const btn = wrapper.get('[data-testid="export-button"]')
+    expect(btn.attributes('disabled')).toBeDefined()
+    await btn.trigger('click')
+    expect(wrapper.find('[data-testid="export-dropdown"]').exists()).toBe(false)
+  })
+
+  it('closes dropdown when clicking outside', async () => {
+    const wrapper = await mountComponent()
+    await wrapper.get('[data-testid="export-button"]').trigger('click')
+    expect(wrapper.find('[data-testid="export-dropdown"]').exists()).toBe(true)
+
+    document.body.click()
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('[data-testid="export-dropdown"]').exists()).toBe(false)
+  })
 })

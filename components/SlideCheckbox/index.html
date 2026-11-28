@@ -22,8 +22,16 @@
 </div> -->
 
   <div
-    class=" vz:rounded-xl vz:transition-all "
-    :class="{ 'vz:border-8 vz:border-border-hover ': internalChecked, 'vz:border-8 vz:border-gray-300 vz:hover:border-black': !internalChecked }"
+    role="checkbox"
+    :aria-checked="internalChecked ? 'true' : 'false'"
+    :aria-disabled="disabled ? 'true' : 'false'"
+    class="vz:relative vz:w-full vz:h-full vz:rounded-xl vz:transition-all vz:bg-white"
+    :class="[
+      internalChecked
+        ? 'vz:border-8 vz:border-border-hover'
+        : 'vz:border-8 vz:border-gray-300 vz:hover:border-black',
+      disabled ? 'vz:opacity-50 vz:cursor-not-allowed' : 'vz:cursor-pointer'
+    ]"
   >
     <!-- Chart with pointer-events disabled -->
     <ChartComponent
@@ -43,7 +51,8 @@
     <CheckBox
       data-testid="checkbox-testid"
       v-model="internalChecked"
+      :disabled="props.disabled"
       v-bind="attrs"
-      class="vz:invisible"
+      class="vz:invisible vz:absolute vz:top-0 vz:right-0"
     />
   </div>

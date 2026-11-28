@@ -32,7 +32,7 @@
     </div>
 
     <div class="vz:flex vz:flex-row vz:gap-3 vz:items-center">
-      <ProgressBar v-if="status === Status.Failed" progressColor="ProgressColorValue.Error" data-testid="progress-bar" class="vz:w-[80%]" />
+      <ProgressBar v-if="status === Status.Failed" progressColor="error" data-testid="progress-bar" class="vz:w-[80%]" />
       <ProgressBar v-else data-testid="progress-bar" class="vz:w-[80%]" />
       <DownloadProgress data-testid="download-progress" :isDownloadMode="true" />
     </div>

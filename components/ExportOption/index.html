@@ -1,8 +1,8 @@
-<div ref="dropdownRef" class="vz:absolute">
+<div ref="dropdownRef" class="vz:relative vz:inline-block">
   <Button 
     data-testid="export-button"
     :buttonType="'normal'"
-    :variant="'primary'"
+    :buttonVariant="'primary'"
     :disabled="isDisabled"
     @click="toggleDropdown"
   >Export</Button>
@@ -10,7 +10,7 @@
   <ul
     data-testid="export-dropdown"
     v-if="isOpen" 
-    class="vz:dropdown"
+    class="vz:dropdown vz:absolute vz:right-0 vz:bottom-full vz:mb-2 vz:min-w-full vz:bg-white vz:shadow-lg vz:z-30"
   >
     <li
       v-for="(option, index) in exportOptions"

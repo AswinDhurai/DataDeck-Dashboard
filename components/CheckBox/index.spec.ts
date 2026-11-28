@@ -93,4 +93,11 @@ describe('Checkbox Component', () => {
     expect(wrapper.classes()).toContain('vz:checkbox-indeterminate')
     expect(wrapper.classes()).not.toContain('vz:checkbox-checked')
   })
+
+  it('clicking indeterminate checkbox clears indeterminate and selects all', async () => {
+    const wrapper = await mountComponent({ modelValue: false, indeterminate: true })
+    await wrapper.get('[data-testid="checkbox-testid"]').trigger('click')
+    expect(wrapper.emitted()['update:indeterminate'][0]).toEqual([false])
+    expect(wrapper.emitted()['update:modelValue'][0]).toEqual([true])
+  })
 })

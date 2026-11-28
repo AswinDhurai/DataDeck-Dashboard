@@ -100,4 +100,21 @@ describe('SlideCheckbox Component', () => {
     await getByTestId(wrapper1, 'checkbox-testid').trigger('click')
     expect(wrapper2.props('checked')).toBe(true)
   })
+
+  it('toggles checked state when clicking the card overlay layer', async () => {
+    const wrapper = await mountComponent({ checked: false })
+    const overlay = wrapper.find('.vz\\:inset-0')
+    await overlay.trigger('click')
+    expect(wrapper.emitted()['update:checked']).toEqual([[true]])
+  })
+
+  it('does not toggle via overlay when disabled and applies checked border class', async () => {
+    const disabledWrapper = await mountComponent({ checked: false, disabled: true })
+    await disabledWrapper.find('.vz\\:inset-0').trigger('click')
+    expect(disabledWrapper.emitted()['update:checked']).toBeFalsy()
+
+    const checkedWrapper = await mountComponent({ checked: true })
+    expect(checkedWrapper.get('[role="checkbox"]').attributes('aria-checked')).toBe('true')
+    expect(checkedWrapper.get('[role="checkbox"]').classes()).toContain('vz:border-border-hover')
+  })
 })

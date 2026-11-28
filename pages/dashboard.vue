@@ -1,15 +1,23 @@
 <template>
   <NuxtLayout>
-    <div>
+    <div class="vz:max-w-5xl vz:mx-auto vz:px-4 vz:py-8 vz:flex vz:flex-col vz:gap-8">
+      <div
+        v-if="mecbot.isUsingFallback"
+        class="vz:bg-amber-50 vz:border vz:border-amber-200 vz:text-amber-900 vz:rounded-sm vz:px-4 vz:py-2 vz:label-01 vz:text-center"
+      >
+        Live API unavailable — displaying built-in sample retail dataset.
+      </div>
+
+      <LoadingIndicator v-if="mecbot.loading || mecbot.productNames.length === 0" :status="LoadingStatus.Loading" />
+
       <div
         v-for="(options, index) in chartConfigs"
+        v-else
         :key="index"
-        class="vz:flex vz:justify-center vz:content-center 
-               vz:bg-gray-100 vz:shadow-lg vz:p-20 vz:my-20"
+        class="vz:flex vz:justify-center vz:items-center vz:bg-gray-100 vz:shadow-lg vz:p-6 vz:md:p-10 vz:rounded-small"
       >
-        <div class="vz:h-[600px] vz:w-[900px] vz:bg-white vz:rounded-small">
-          <ChartComponent class="vz:shadow-lg"
-                  v-if="slideStore.chartSelectionMap.get(`chart-${index}`)"
+        <div class="vz:h-[500px] vz:w-full vz:max-w-[900px] vz:bg-white vz:rounded-small vz:shadow-sm vz:p-2">
+          <ChartComponent
             :chartId="`chart-${index}`"
             :options="options"
           />
@@ -19,121 +27,28 @@
   </NuxtLayout>
 </template>
 
-      
 <script setup lang="ts">
-
-import { ref, computed, onMounted } from 'vue'
-//Store from API
-
+import { onMounted, toRef } from 'vue'
+import ChartComponent from '~/components/ChartComponent/index.vue'
+import LoadingIndicator from '~/components/LoadingIndicator/index.vue'
+import { LoadingStatus } from '~/components/LoadingIndicator/types'
 import { useMecbotStore } from '~/composables/useMecbotClient'
 import { useSlideStore } from '~/composables/useSlide'
+import { useChartConfigs } from '~/composables/useChartConfigs'
 
 const slideStore = useSlideStore()
-
 const mecbot = useMecbotStore()
-await mecbot.fetchData()
 
-//Pie Chart Data
+const { chartConfigs } = useChartConfigs(
+  toRef(mecbot, 'productNames'),
+  toRef(mecbot, 'productPrices'),
+  { showChartTitle: true }
+)
 
-const rawData = mecbot.productNames.map((name, index) => ({
-  product: name,
-  price: mecbot.productPrices[index],
-}))
-
-
-const aggregatedPieData = rawData.reduce((acc, item) => {
-const existing = acc.find(entry => entry.name === item.product)
-
-if (existing) {
-  existing.value += item.price
-} else {
-  acc.push({ name: item.product, value: item.price })
-}
-
-  return acc
-}, [] as { name: string; value: number }[])
-
-//ChartComponent
-
-import ChartComponent from '~/components/ChartComponent/index.vue' // Adjust path as needed
-import type { EChartsOption } from 'echarts'
-
-const chartConfigs = ref<EChartsOption[]>([
-      {
-    title: { text: 'Product Sales Price (Pie)', left: 'center', padding: 20 },
-    tooltip: { trigger: 'item' },
-    legend: { orient: 'horizontal', top: 'bottom',padding: 20 },
-    series: [
-      {
-        type: 'pie',
-        radius: '50%',
-        data: aggregatedPieData,
-        emphasis: {
-          itemStyle: {
-            shadowBlur: 10,
-            shadowOffsetX: 0,
-            shadowColor: 'rgba(0, 0, 0, 0.5)'
-          }
-        }
-      }
-    ]
-  },
-  {
-    title: { text: 'Product Sales Price (Bar)', left: 'center', padding: 20 },
-    tooltip: { trigger: 'item' },
-    xAxis: {
-      type: 'category', name: 'Product Name', nameLocation: 'middle',  
-      nameGap: 40, data: mecbot.productNames
-    },
-    yAxis: { type: 'value', name: 'Sales price', nameLocation: 'middle', 
-      nameTextStyle: {  padding: 30  }
-      },
-    series: [{ type: 'bar', data: mecbot.productPrices }]
-  },
-  {
-    title: { text: 'Product Sales Price (Line)', left: 'center', padding: 20 },
-    tooltip: { trigger: 'item' },
-    xAxis: { type: 'category',name: 'Product Name', nameLocation: 'middle',  
-    nameGap: 40, data: mecbot.productNames },
-    yAxis: { type: 'value', name: 'Sales price', nameLocation: 'middle', 
-      nameTextStyle: {  padding: 30  }
-      },
-    series: [
-      {
-        type: 'line',
-        data: mecbot.productPrices,
-        lineStyle: { color: '#5470C6' },
-      }
-    ]
-  },
-
-  {
-    title: { text: 'Product Sales Price (Smooth Area Line)', left: 'center', padding: 20 },
-    tooltip: { trigger: 'item' },
-    xAxis: { type: 'category',name: 'Product Name', nameLocation: 'middle',  
-    nameGap: 40, data: mecbot.productNames },
-    yAxis: { type: 'value', name: 'Sales price', nameLocation: 'middle', 
-      nameTextStyle: {  padding: 30  }
-      },
-    series: [
-      {
-        type: 'line',
-        data: mecbot.productPrices,
-        smooth: true,
-        areaStyle: { color: 'rgba(84, 112, 198, 0.2)' }
-      }
-    ]
-  },
-]);
-
-  onMounted(() => {
+onMounted(async () => {
+  await mecbot.fetchData()
+  if (slideStore.chartSelectionMap.size === 0) {
     slideStore.initializeChartMap(chartConfigs.value.length)
-    console.log('chartSelectionMap entries:', Array.from(slideStore.chartSelectionMap.entries()))
-
-  })
-
+  }
+})
 </script>
-
-<style scoped>
-
-</style>

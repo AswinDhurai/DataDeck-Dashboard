@@ -39,7 +39,9 @@ const setButtonVariant = ref<string>(ButtonVariantValue.Primary);
 const setButtonAction = ref<ButtonActionValue>(ButtonActionValue.Click);
 const setIconButtonValue = ref<string>('fc:fallback-button-icon');
 
-onMounted(() => {
+const slots = useSlots();
+
+const syncButtonState = () => {
     setButtonVariant.value = isValidButtonVariant(props.buttonVariant) || ButtonVariantValue.Secondary;
     if (props.buttonType === 'icon') {
         // type set
@@ -54,23 +56,27 @@ onMounted(() => {
         }
 
         // icon value set
-        const slots = useSlots();
         const content = slots.default?.()?.[0]?.children;
         
         if (typeof content !== 'string') {
             setIconButtonValue.value = 'ph:infinity-bold';
         }
-        else
-            // setIconButtonValue.value = validateIconFormat(content);
-            setIconButtonValue.value = content;
-
-        // action set
+        else {
+            setIconButtonValue.value = content.trim();
+        }
     }
     else {
+        setButtonType.value = ButtonTypeValue.Normal;
         // action set
         setButtonAction.value = isValidButtonAction(props.buttonAction) || ButtonActionValue.Click;
     }
-});
+};
+
+onMounted(syncButtonState);
+watch(
+    () => [props.buttonType, props.iconButtonSize, props.buttonVariant, props.buttonAction],
+    syncButtonState
+);
 
 </script>
 
