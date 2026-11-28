@@ -20,7 +20,7 @@ const toggleCheck = () => {
 
   if (props.indeterminate) {
     emit('update:indeterminate', false)  // Reset indeterminate
-    emit('update:modelValue', false) // Set to unchecked  
+    emit('update:modelValue', true) // Select all when toggling from mixed state
   } else {
     emit('update:modelValue', !props.modelValue)
   }

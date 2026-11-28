@@ -1,67 +1,81 @@
 <template>
-
-  <div class="vz:flex vz:flex-col vz:h-screen vz:px-[20%]">
-  
-    <div class="vz:text-regular vz:title-02 vz:text-center">
+  <div class="vz:min-h-screen vz:flex vz:flex-col vz:max-w-5xl vz:mx-auto vz:px-6 vz:py-8">
+    <div class="vz:text-regular vz:title-02 vz:text-center vz:mb-6">
       <div>EXPORT</div>
     </div>
-  
-    <div class="vz:flex vz:justify-between">
+
+    <div class="vz:flex vz:justify-between vz:items-center">
       <CheckBox
         v-model:modelValue="selected"
         v-model:indeterminate="isIndeterminate"
         :disabled="false"
         label="Select All -"
       />
-  
-      <DownloadProgress 
-        label="Total Slides -" 
-        :selectedSlides="selectedSlides" 
-        :totalSlides="totalSlides" 
+
+      <DownloadProgress
+        label="Total Slides -"
+        :selectedSlides="selectedSlides"
+        :totalSlides="totalSlides"
         :isDownloadMode="false"
       />
     </div>
-    
-    <div class="vz:flex-1 vz:my-5 vz:p-3 vz:grid vz:grid-cols-5 vz:gap-2 
-    vz:overflow-auto vz:border-1 vz:border-gray-200 vz:rounded-sm vz:shadow-sm">
 
-      <div v-for="(options, index) in chartConfigs"
-        :key="index" >
-        <div class="vz:flex vz:flex-col vz:justify-center vz:items-center">
-          <div class="vz:w-[135px] vz:h-[90px] vz:overflow-hidden">
-            <SlideCheckbox class="vz:w-[900px] vz:h-[600px] vz:rounded-sm 
-            vz:transform vz:scale-[0.15] vz:origin-top-left"
+    <div
+      class="vz:flex-1 vz:my-5 vz:p-6 vz:grid vz:grid-cols-1 vz:sm:grid-cols-2 vz:md:grid-cols-3 vz:lg:grid-cols-4
+             vz:gap-6 vz:overflow-auto vz:border vz:border-gray-200 vz:rounded-sm vz:shadow-sm vz:bg-white"
+    >
+      <div
+        v-if="mecbot.loading || mecbot.productNames.length === 0"
+        class="vz:col-span-full vz:flex vz:items-center vz:justify-center vz:py-12"
+      >
+        <LoadingIndicator :status="LoadingStatus.Loading" />
+      </div>
+
+      <div
+        v-for="(options, index) in chartConfigs"
+        v-else
+        :key="index"
+        class="vz:flex vz:flex-col vz:items-center vz:gap-2"
+      >
+        <div class="vz:w-[180px] vz:h-[120px] vz:overflow-hidden vz:relative vz:rounded-md">
+          <div class="vz:w-[900px] vz:h-[600px] vz:transform vz:scale-[0.2] vz:origin-top-left">
+            <SlideCheckbox
+              class="vz:w-full vz:h-full vz:rounded-sm"
               :chartId="`sales-chart-${index}`"
               :options="options"
               :checked="checkedStates[index]"
-              @update:checked="value => updateCheckedState(index, value)"
+              @update:checked="(value) => updateCheckedState(index, value)"
               :disabled="isDisabled"
             />
           </div>
+          <span
+            class="vz:pointer-events-none vz:absolute vz:top-1.5 vz:right-1.5 vz:w-5 vz:h-5 vz:rounded-full
+                   vz:flex vz:items-center vz:justify-center vz:text-xs vz:font-bold vz:shadow-sm"
+            :class="checkedStates[index] ? 'vz:bg-brand-active vz:text-white' : 'vz:bg-gray-200 vz:text-gray-600'"
+          >
+            {{ checkedStates[index] ? '✓' : '' }}
+          </span>
+        </div>
 
-          <div class="vz:relative">
-            <!-- Title -->
-            <div
-              class="vz:text-regular vz:sub-headline vz:text-center vz:truncate vz:max-w-[135px] 
-              vz:overflow-hidden vz:whitespace-nowrap vz:text-ellipsis vz:hover:overflow-visible 
-              vz:hover:whitespace-normal vz:hover:bg-black vz:hover:text-white vz:hover:rounded-sm
-              vz:hover:p-1 vz:hover:absolute vz:hover:w-[135px] vz:hover:-top-7 vz:hover:-left-17 vz:hover:z-10"
-              ref="setTitleRef"
-              :data-index="index"
-            >
-              {{ options.title?.text || `Chart ${index + 1}` }}
-            </div>
-          </div>
-
+        <div
+          class="vz:text-regular vz:sub-headline vz:text-center vz:max-w-[180px] vz:line-clamp-2"
+          :title="(options.title as any)?.text || `Chart ${index + 1}`"
+        >
+          {{ (options.title as any)?.text || `Chart ${index + 1}` }}
         </div>
       </div>
     </div>
-  
-    <div class="vz:flex vz:flex-col vz:items-end vz:mb-20">
-      <Button class="vz:relative vz:right-[100px]"
-      buttonVariant="'secondary'"
-      @click="onCancelBtn">Cancel</Button>
-    
+
+    <div
+      v-if="exportNotice"
+      class="vz:mb-3 vz:px-4 vz:py-2 vz:rounded-sm vz:bg-blue-50 vz:border vz:border-blue-200 vz:text-blue-900 vz:label-01 vz:text-right"
+    >
+      {{ exportNotice }}
+    </div>
+
+    <div class="vz:flex vz:items-center vz:justify-end vz:gap-4 vz:pt-2 vz:pb-6">
+      <Button buttonVariant="secondary" @click="onCancelBtn">Cancel</Button>
+
       <ExportOption
         v-model:selectExportType="selectedFormat"
         :exportOptions="exportFormats"
@@ -69,469 +83,98 @@
         @update:selectExportType="handleExport"
       />
     </div>
-  
   </div>
-  
 </template>
-  
+
 <script lang="ts" setup>
-  
-  import { ref, computed, onMounted, watch } from 'vue'
-  import { useMecbotStore } from '~/composables/useMecbotClient'
-  import ExportOption from '~/components/ExportOption/index.vue' //  Correct path
-  import { ExportFormat } from '~/components/ExportOption/types' // adjust path as needed
-  import { selectedFormat } from '~/components/ExportOption/constants'
-  import { exportFormats } from '~/components/ExportOption/constants'
-  import type { EChartsOption } from 'echarts'
-  import SlideCheckbox from '~/components/SlideCheckbox/index.vue' // Adjust path as needed
-  import { useRouter } from 'vue-router'
-  import { useSlideStore } from '~/composables/useSlide'
+import { ref, computed, watch, onMounted, toRef } from 'vue'
+import { useRouter } from 'vue-router'
+import { useMecbotStore } from '~/composables/useMecbotClient'
+import { useSlideStore } from '~/composables/useSlide'
+import { useChartConfigs } from '~/composables/useChartConfigs'
+import ExportOption from '~/components/ExportOption/index.vue'
+import { ExportFormat } from '~/components/ExportOption/types'
+import { selectedFormat, exportFormats } from '~/components/ExportOption/constants'
+import SlideCheckbox from '~/components/SlideCheckbox/index.vue'
+import LoadingIndicator from '~/components/LoadingIndicator/index.vue'
+import { LoadingStatus } from '~/components/LoadingIndicator/types'
 
-  const slideStore = useSlideStore()
+const slideStore = useSlideStore()
+const router = useRouter()
+const mecbot = useMecbotStore()
 
-  // Export Options Functions
+const { chartConfigs } = useChartConfigs(
+  toRef(mecbot, 'productNames'),
+  toRef(mecbot, 'productPrices'),
+  { showChartTitle: true }
+)
 
-  function handleExport(format: string) {
-    switch (format) {
-      case ExportFormat.PDF:
-        exportAsPDF()
-        break
-      case ExportFormat.PPT:
-        exportAsPPT()
-        break
-      default:
-        console.warn(`Unsupported export format: ${format}`)
-    }
-  }
+const isDisabled = ref(false)
+const exportNotice = ref('')
 
-  function exportAsPDF() {
-    router.push('/slideshow/?print-pdf&autoPrint=true')
-  }
-
-  function exportAsPPT() {
-    console.log('Exporting as PPT...')
- 
-  }
-
-  onMounted(() => {
-  const urlParams = new URLSearchParams(window.location.search)
-  const shouldAutoPrint = urlParams.get('autoPrint') === 'true'
-
-    if (shouldAutoPrint) {
-      // Wait a moment to ensure content is fully loaded (Reveal.js, charts, etc.)
-      setTimeout(() => {
-        window.print()
-      }, 2000)
-    }
+const totalSlides = computed(() => chartConfigs.value.length)
+const checkedStates = ref<boolean[]>(
+  chartConfigs.value.map((_, index) => {
+    const existing = slideStore.chartSelectionMap.get(`chart-${index}`)
+    return existing !== undefined ? existing : true
   })
+)
 
-  // v-model for the "Select All" checkbox
-  const selected = computed({
-    get: () => checkedStates.value.every(checked => checked),
-    set: (value: boolean) => {
-      checkedStates.value = checkedStates.value.map(() => value)
-    }
-  })
-  
-  // Set indeterminate when some (but not all) are checked
-  const isIndeterminate = computed(() => {
-    const checkedCount = checkedStates.value.filter(Boolean).length
-    return checkedCount > 0 && checkedCount < checkedStates.value.length
-  })
-  
-  // Toggle a specific checkbox (from child component)
-  function updateCheckedState(index: number, value: boolean) {
-    checkedStates.value[index] = value
-  }
-
-  const router = useRouter()
-  // function onCancelBtn() {
-  //   router.push('/slideshow') 
-  // }
-  
-  function onCancelBtn() {
-    window.location.href='/slideshow'
-  }
-  // Reactive state
-  const isChecked = ref(false)
-  const isDisabled = ref(false)
-
-  // Mecbot Store Data
-  const mecbot = useMecbotStore()
+onMounted(async () => {
   await mecbot.fetchData()
+})
 
-  //Pie Chart Data
-  
-  const rawData = mecbot.productNames.map((name, index) => ({
-    product: name,
-    price: mecbot.productPrices[index],
-  }))
-  
-  
-  const aggregatedPieData = rawData.reduce((acc, item) => {
-  const existing = acc.find(entry => entry.name === item.product)
-  
-  if (existing) {
-    existing.value += item.price
-  } else {
-    acc.push({ name: item.product, value: item.price })
-  }
-  
-    return acc
-  }, [] as { name: string; value: number }[])
-  
-  //ChartComponent
-  
-  const chartConfigs = ref<EChartsOption[]>([
-        {
-      title: { text: 'Product Sales Price (Pie)', left: 'center', padding: 20 },
-      tooltip: { trigger: 'item' },
-      legend: { orient: 'horizontal', top: 'bottom',padding: 20 },
-      series: [
-        {
-          type: 'pie',
-          radius: '50%',
-          data: aggregatedPieData,
-          emphasis: {
-            itemStyle: {
-              shadowBlur: 10,
-              shadowOffsetX: 0,
-              shadowColor: 'rgba(0, 0, 0, 0.5)'
-            }
-          }
-        }
-      ]
-    },
-    {
-      title: { text: 'Product Sales Price (Bar)', left: 'center', padding: 20 },
-      tooltip: { trigger: 'item' },
-      xAxis: {
-        type: 'category', name: 'Product Name', nameLocation: 'middle',  
-        nameGap: 40, data: mecbot.productNames
-      },
-      yAxis: { type: 'value', name: 'Sales price', nameLocation: 'middle', 
-        nameTextStyle: {  padding: 30  }
-        },
-      series: [{ type: 'bar', data: mecbot.productPrices }]
-    },
-    {
-      title: { text: 'Product Sales Price (Line)', left: 'center', padding: 20 },
-      tooltip: { trigger: 'item' },
-      xAxis: { type: 'category',name: 'Product Name', nameLocation: 'middle',  
-      nameGap: 40, data: mecbot.productNames },
-      yAxis: { type: 'value', name: 'Sales price', nameLocation: 'middle', 
-        nameTextStyle: {  padding: 30  }
-        },
-      series: [
-        {
-          type: 'line',
-          data: mecbot.productPrices,
-          lineStyle: { color: '#5470C6' },
-        }
-      ]
-    },
-  
-    {
-      title: { text: 'Product Sales Price ', left: 'center', padding: 20 },
-      tooltip: { trigger: 'item' },
-      xAxis: { type: 'category',name: 'Product Name', nameLocation: 'middle',  
-      nameGap: 40, data: mecbot.productNames },
-      yAxis: { type: 'value', name: 'Sales price', nameLocation: 'middle', 
-        nameTextStyle: {  padding: 30  }
-        },
-      series: [
-        {
-          type: 'line',
-          data: mecbot.productPrices,
-          smooth: true,
-          areaStyle: { color: 'rgba(84, 112, 198, 0.2)' }
-        }
-      ]
-    },
-    // {
-    //   title: { text: 'Product Sales Price (Pie)', left: 'center', padding: 20 },
-    //   tooltip: { trigger: 'item' },
-    //   legend: { orient: 'horizontal', top: 'bottom',padding: 20 },
-    //   series: [
-    //     {
-    //       type: 'pie',
-    //       radius: '50%',
-    //       data: aggregatedPieData,
-    //       emphasis: {
-    //         itemStyle: {
-    //           shadowBlur: 10,
-    //           shadowOffsetX: 0,
-    //           shadowColor: 'rgba(0, 0, 0, 0.5)'
-    //         }
-    //       }
-    //     }
-    //   ]
-    // },
-    // {
-    //   title: { text: 'Product Sales Price (Bar)', left: 'center', padding: 20 },
-    //   tooltip: { trigger: 'item' },
-    //   xAxis: {
-    //     type: 'category', name: 'Product Name', nameLocation: 'middle',  
-    //     nameGap: 40, data: mecbot.productNames
-    //   },
-    //   yAxis: { type: 'value', name: 'Sales price', nameLocation: 'middle', 
-    //     nameTextStyle: {  padding: 30  }
-    //     },
-    //   series: [{ type: 'bar', data: mecbot.productPrices }]
-    // },
-    // {
-    //   title: { text: 'Product Sales Price (Line)', left: 'center', padding: 20 },
-    //   tooltip: { trigger: 'item' },
-    //   xAxis: { type: 'category',name: 'Product Name', nameLocation: 'middle',  
-    //   nameGap: 40, data: mecbot.productNames },
-    //   yAxis: { type: 'value', name: 'Sales price', nameLocation: 'middle', 
-    //     nameTextStyle: {  padding: 30  }
-    //     },
-    //   series: [
-    //     {
-    //       type: 'line',
-    //       data: mecbot.productPrices,
-    //       lineStyle: { color: '#5470C6' },
-    //     }
-    //   ]
-    // },
-  
-    // {
-    //   title: { text: 'Product Sales Price ', left: 'center', padding: 20 },
-    //   tooltip: { trigger: 'item' },
-    //   xAxis: { type: 'category',name: 'Product Name', nameLocation: 'middle',  
-    //   nameGap: 40, data: mecbot.productNames },
-    //   yAxis: { type: 'value', name: 'Sales price', nameLocation: 'middle', 
-    //     nameTextStyle: {  padding: 30  }
-    //     },
-    //   series: [
-    //     {
-    //       type: 'line',
-    //       data: mecbot.productPrices,
-    //       smooth: true,
-    //       areaStyle: { color: 'rgba(84, 112, 198, 0.2)' }
-    //     }
-    //   ]
-    // },
-    // {
-    //   title: { text: 'Product Sales Price (Pie)', left: 'center', padding: 20 },
-    //   tooltip: { trigger: 'item' },
-    //   legend: { orient: 'horizontal', top: 'bottom',padding: 20 },
-    //   series: [
-    //     {
-    //       type: 'pie',
-    //       radius: '50%',
-    //       data: aggregatedPieData,
-    //       emphasis: {
-    //         itemStyle: {
-    //           shadowBlur: 10,
-    //           shadowOffsetX: 0,
-    //           shadowColor: 'rgba(0, 0, 0, 0.5)'
-    //         }
-    //       }
-    //     }
-    //   ]
-    // },
-    // {
-    //   title: { text: 'Product Sales Price (Bar)', left: 'center', padding: 20 },
-    //   tooltip: { trigger: 'item' },
-    //   xAxis: {
-    //     type: 'category', name: 'Product Name', nameLocation: 'middle',  
-    //     nameGap: 40, data: mecbot.productNames
-    //   },
-    //   yAxis: { type: 'value', name: 'Sales price', nameLocation: 'middle', 
-    //     nameTextStyle: {  padding: 30  }
-    //     },
-    //   series: [{ type: 'bar', data: mecbot.productPrices }]
-    // },
-    // {
-    //   title: { text: 'Product Sales Price (Line)', left: 'center', padding: 20 },
-    //   tooltip: { trigger: 'item' },
-    //   xAxis: { type: 'category',name: 'Product Name', nameLocation: 'middle',  
-    //   nameGap: 40, data: mecbot.productNames },
-    //   yAxis: { type: 'value', name: 'Sales price', nameLocation: 'middle', 
-    //     nameTextStyle: {  padding: 30  }
-    //     },
-    //   series: [
-    //     {
-    //       type: 'line',
-    //       data: mecbot.productPrices,
-    //       lineStyle: { color: '#5470C6' },
-    //     }
-    //   ]
-    // },
-  
-    // {
-    //   title: { text: 'Product Sales Price ', left: 'center', padding: 20 },
-    //   tooltip: { trigger: 'item' },
-    //   xAxis: { type: 'category',name: 'Product Name', nameLocation: 'middle',  
-    //   nameGap: 40, data: mecbot.productNames },
-    //   yAxis: { type: 'value', name: 'Sales price', nameLocation: 'middle', 
-    //     nameTextStyle: {  padding: 30  }
-    //     },
-    //   series: [
-    //     {
-    //       type: 'line',
-    //       data: mecbot.productPrices,
-    //       smooth: true,
-    //       areaStyle: { color: 'rgba(84, 112, 198, 0.2)' }
-    //     }
-    //   ]
-    // },
-    // {
-    //   title: { text: 'Product Sales Price (Pie)', left: 'center', padding: 20 },
-    //   tooltip: { trigger: 'item' },
-    //   legend: { orient: 'horizontal', top: 'bottom',padding: 20 },
-    //   series: [
-    //     {
-    //       type: 'pie',
-    //       radius: '50%',
-    //       data: aggregatedPieData,
-    //       emphasis: {
-    //         itemStyle: {
-    //           shadowBlur: 10,
-    //           shadowOffsetX: 0,
-    //           shadowColor: 'rgba(0, 0, 0, 0.5)'
-    //         }
-    //       }
-    //     }
-    //   ]
-    // },
-    // {
-    //   title: { text: 'Product Sales Price (Bar)', left: 'center', padding: 20 },
-    //   tooltip: { trigger: 'item' },
-    //   xAxis: {
-    //     type: 'category', name: 'Product Name', nameLocation: 'middle',  
-    //     nameGap: 40, data: mecbot.productNames
-    //   },
-    //   yAxis: { type: 'value', name: 'Sales price', nameLocation: 'middle', 
-    //     nameTextStyle: {  padding: 30  }
-    //     },
-    //   series: [{ type: 'bar', data: mecbot.productPrices }]
-    // },
-    // {
-    //   title: { text: 'Product Sales Price (Line)', left: 'center', padding: 20 },
-    //   tooltip: { trigger: 'item' },
-    //   xAxis: { type: 'category',name: 'Product Name', nameLocation: 'middle',  
-    //   nameGap: 40, data: mecbot.productNames },
-    //   yAxis: { type: 'value', name: 'Sales price', nameLocation: 'middle', 
-    //     nameTextStyle: {  padding: 30  }
-    //     },
-    //   series: [
-    //     {
-    //       type: 'line',
-    //       data: mecbot.productPrices,
-    //       lineStyle: { color: '#5470C6' },
-    //     }
-    //   ]
-    // },
-  
-    // {
-    //   title: { text: 'Product Sales Price ', left: 'center', padding: 20 },
-    //   tooltip: { trigger: 'item' },
-    //   xAxis: { type: 'category',name: 'Product Name', nameLocation: 'middle',  
-    //   nameGap: 40, data: mecbot.productNames },
-    //   yAxis: { type: 'value', name: 'Sales price', nameLocation: 'middle', 
-    //     nameTextStyle: {  padding: 30  }
-    //     },
-    //   series: [
-    //     {
-    //       type: 'line',
-    //       data: mecbot.productPrices,
-    //       smooth: true,
-    //       areaStyle: { color: 'rgba(84, 112, 198, 0.2)' }
-    //     }
-    //   ]
-    // },
-    // {
-    //   title: { text: 'Product Sales Price (Pie)', left: 'center', padding: 20 },
-    //   tooltip: { trigger: 'item' },
-    //   legend: { orient: 'horizontal', top: 'bottom',padding: 20 },
-    //   series: [
-    //     {
-    //       type: 'pie',
-    //       radius: '50%',
-    //       data: aggregatedPieData,
-    //       emphasis: {
-    //         itemStyle: {
-    //           shadowBlur: 10,
-    //           shadowOffsetX: 0,
-    //           shadowColor: 'rgba(0, 0, 0, 0.5)'
-    //         }
-    //       }
-    //     }
-    //   ]
-    // },
-    // {
-    //   title: { text: 'Product Sales Price (Bar)', left: 'center', padding: 20 },
-    //   tooltip: { trigger: 'item' },
-    //   xAxis: {
-    //     type: 'category', name: 'Product Name', nameLocation: 'middle',  
-    //     nameGap: 40, data: mecbot.productNames
-    //   },
-    //   yAxis: { type: 'value', name: 'Sales price', nameLocation: 'middle', 
-    //     nameTextStyle: {  padding: 30  }
-    //     },
-    //   series: [{ type: 'bar', data: mecbot.productPrices }]
-    // },
-    // {
-    //   title: { text: 'Product Sales Price (Line)', left: 'center', padding: 20 },
-    //   tooltip: { trigger: 'item' },
-    //   xAxis: { type: 'category',name: 'Product Name', nameLocation: 'middle',  
-    //   nameGap: 40, data: mecbot.productNames },
-    //   yAxis: { type: 'value', name: 'Sales price', nameLocation: 'middle', 
-    //     nameTextStyle: {  padding: 30  }
-    //     },
-    //   series: [
-    //     {
-    //       type: 'line',
-    //       data: mecbot.productPrices,
-    //       lineStyle: { color: '#5470C6' },
-    //     }
-    //   ]
-    // },
-  
-    // {
-    //   title: { text: 'Product Sales Price ', left: 'center', padding: 20 },
-    //   tooltip: { trigger: 'item' },
-    //   xAxis: { type: 'category',name: 'Product Name', nameLocation: 'middle',  
-    //   nameGap: 40, data: mecbot.productNames },
-    //   yAxis: { type: 'value', name: 'Sales price', nameLocation: 'middle', 
-    //     nameTextStyle: {  padding: 30  }
-    //     },
-    //   series: [
-    //     {
-    //       type: 'line',
-    //       data: mecbot.productPrices,
-    //       smooth: true,
-    //       areaStyle: { color: 'rgba(84, 112, 198, 0.2)' }
-    //     }
-    //   ]
-    // },
-  ]);
-  
-  const totalSlides = chartConfigs.value.length
-  // Track which checkboxes are checked
-  const checkedStates = ref<boolean[]>(Array(totalSlides).fill(true))
-  const selectedSlides = computed(() => checkedStates.value.filter(Boolean).length)
+const selectedSlides = computed(() => checkedStates.value.filter(Boolean).length)
 
-  watch(checkedStates, (newStates) => {
+const selected = computed({
+  get: () => checkedStates.value.length > 0 && checkedStates.value.every(Boolean),
+  set: (value: boolean) => {
+    checkedStates.value = checkedStates.value.map(() => value)
+  },
+})
+
+const isIndeterminate = computed(() => {
+  const checkedCount = checkedStates.value.filter(Boolean).length
+  return checkedCount > 0 && checkedCount < checkedStates.value.length
+})
+
+function updateCheckedState(index: number, value: boolean) {
+  checkedStates.value[index] = value
+}
+
+watch(
+  checkedStates,
+  (newStates) => {
     newStates.forEach((checked, index) => {
-      const chartId = `chart-${index}`
-      slideStore.setChartStatus(chartId, checked)
+      slideStore.setChartStatus(`chart-${index}`, checked)
     })
-  }, { deep: true, immediate: true })
+  },
+  { deep: true, immediate: true }
+)
 
-  watch(
-    () => slideStore.chartArray,
-    (newArray) => {
-      console.log('Chart Array updated:', newArray)
-    },
-    { deep: true }
-  )
+function handleExport(format: string) {
+  exportNotice.value = ''
+  switch (format) {
+    case ExportFormat.PDF:
+      exportAsPDF()
+      break
+    case ExportFormat.PPT:
+      exportAsPPT()
+      break
+    default:
+      console.warn(`Unsupported export format: ${format}`)
+  }
+}
 
+function exportAsPDF() {
+  router.push('/slideshow?print-pdf&autoPrint=true')
+}
+
+function exportAsPPT() {
+  exportNotice.value = 'PPT export is not configured in this build — please choose PDF export to save slides.'
+}
+
+function onCancelBtn() {
+  router.push('/slideshow')
+}
 </script>
-
-<style>
-
-</style>

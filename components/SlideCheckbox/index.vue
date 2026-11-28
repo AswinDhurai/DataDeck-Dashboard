@@ -6,7 +6,9 @@
 import type { Props, Emits } from './types'
 
 //Prop
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  disabled: false,
+})
 
 //Emit
 const emit = defineEmits<Emits>()
@@ -22,6 +24,7 @@ const internalChecked = computed({
 
 //function for toggling checkbox
 function toggleChecked() {
+  if (props.disabled) return
   emit('update:checked', !internalChecked.value)
 }
 </script>

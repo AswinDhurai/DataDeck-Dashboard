@@ -38,6 +38,11 @@ const initChart = () => {
       // throw new Error('No Data Available')
     }
 
+    if (chartInstance) {
+      chartInstance.dispose()
+      chartInstance = null
+    }
+
     fallbackMessage.value = ''
     chartInstance = echarts.init(chartContainer.value)
     chartInstance.setOption(props.options)
@@ -58,9 +63,21 @@ const destroyChart = () => {
   window.removeEventListener('resize', resizeChart)
 }
 
+let resizeObserver: ResizeObserver | null = null
+
 //Lifecycle hooks
-onMounted(initChart)
-onBeforeUnmount(destroyChart)
+onMounted(() => {
+  initChart()
+  if (typeof ResizeObserver !== 'undefined' && chartContainer.value) {
+    resizeObserver = new ResizeObserver(() => resizeChart())
+    resizeObserver.observe(chartContainer.value)
+  }
+})
+onBeforeUnmount(() => {
+  resizeObserver?.disconnect()
+  resizeObserver = null
+  destroyChart()
+})
 
 //watch
 watch(() => props.options, (newOptions) => {

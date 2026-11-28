@@ -150,4 +150,17 @@ describe('ChartComponent', () => {
     expect(fallback.exists()).toBe(true)
     expect(fallback.text()).toContain('No Data Available')
   })
+
+  it('updates chart reactively and shows fallback if updated to empty options', async () => {
+    const wrapper = await createChartWrapper({ options: BAR_OPTIONS })
+    expect(getFallbackText(wrapper).exists()).toBe(false)
+
+    await wrapper.setProps({ options: LINE_OPTIONS })
+    expect(getFallbackText(wrapper).exists()).toBe(false)
+
+    await wrapper.setProps({ options: EMPTY_OPTIONS })
+    const fallback = getFallbackText(wrapper)
+    expect(fallback.exists()).toBe(true)
+    expect(fallback.text()).toContain('No Data Available')
+  })
 })

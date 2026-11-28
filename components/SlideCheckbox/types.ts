@@ -4,6 +4,7 @@ export type Props = {
   options?: EChartsOption | null
   chartId: string
   checked: boolean
+  disabled?: boolean
 }
 
 export type Emits = {
