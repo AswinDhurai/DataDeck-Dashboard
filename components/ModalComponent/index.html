@@ -1,12 +1,27 @@
-<div class="vz:flex">
-  <div class="vz:text-regular vz:rounded-radius-small vz:p-4 vz:shadow-lg vz:flex vz:flex-col vz:gap-2">
-    <div class="vz:flex vz:flex-col vz:gap-1">
-      <p data-testid="modal-title" class="vz:headline">{{ fallbackTitle }}</p>
-      <p data-testid="modal-subtitle" class="vz:label-02">{{ fallbackSubtitle }}</p>
+<div
+  v-if="open === undefined || open"
+  :class="open !== undefined ? 'vz:fixed vz:inset-0 vz:z-50 vz:flex vz:items-center vz:justify-center vz:bg-black/50 vz:backdrop-blur-xs vz:p-4' : 'vz:flex'"
+  @click.self="open !== undefined ? onCancel() : undefined"
+  @wheel.stop
+  @touchmove.stop
+>
+  <div
+    class="vz:text-regular vz:bg-white vz:rounded-sm vz:p-5 vz:shadow-lg vz:flex vz:flex-col vz:gap-3 vz:w-full vz:max-h-[90vh]"
+    :class="maxWidthClass || ''"
+  >
+    <div class="vz:flex vz:flex-col vz:gap-1 vz:shrink-0 vz:pb-2 vz:border-b vz:border-gray-100">
+      <p data-testid="modal-title" class="vz:text-xl vz:font-bold vz:tracking-tight vz:text-regular">{{ fallbackTitle }}</p>
+      <p data-testid="modal-subtitle" class="vz:label-01 vz:text-subdued">{{ fallbackSubtitle }}</p>
     </div>
-    <div class="vz:flex vz:justify-end vz:gap-2">
-      <Button data-testid="cancel-button" @click="onCancel" variant="secondary">No</Button>
-      <Button data-testid="confirm-button" @click="onConfirm" variant="primary">Yes</Button>
+    <div class="vz:flex-1 vz:min-h-0 vz:overflow-y-auto">
+      <slot />
+    </div>
+    <div v-if="$slots.actions" class="vz:shrink-0">
+      <slot name="actions" />
+    </div>
+    <div v-else-if="!hideDefaultActions" class="vz:flex vz:justify-end vz:gap-2 vz:shrink-0">
+      <Button data-testid="cancel-button" @click="onCancel" buttonVariant="secondary">No</Button>
+      <Button data-testid="confirm-button" @click="onConfirm" buttonVariant="primary">Yes</Button>
     </div>
   </div>
 </div>

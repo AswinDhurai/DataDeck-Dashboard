@@ -121,4 +121,58 @@ describe('ExportOption Component', () => {
     const wrapper = await mountComponent()
     expect(wrapper.find('[data-testid="export-dropdown"]').exists()).toBe(false)
   })
+
+  it('disables the Export button and blocks dropdown when isDisabled is true', async () => {
+    const wrapper = await mountComponent({ isDisabled: true })
+    const btn = wrapper.get('[data-testid="export-button"]')
+    expect(btn.attributes('disabled')).toBeDefined()
+    await btn.trigger('click')
+    expect(wrapper.find('[data-testid="export-dropdown"]').exists()).toBe(false)
+  })
+
+  it('closes dropdown when clicking outside', async () => {
+    const wrapper = await mountComponent()
+    await wrapper.get('[data-testid="export-button"]').trigger('click')
+    expect(wrapper.find('[data-testid="export-dropdown"]').exists()).toBe(true)
+
+    document.body.click()
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('[data-testid="export-dropdown"]').exists()).toBe(false)
+  })
+
+  it('closes dropdown on Escape key press', async () => {
+    const wrapper = await mountComponent()
+    await wrapper.get('[data-testid="export-button"]').trigger('click')
+    expect(wrapper.find('[data-testid="export-dropdown"]').exists()).toBe(true)
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('[data-testid="export-dropdown"]').exists()).toBe(false)
+  })
+
+  it('does not open dropdown when exportOptions is empty', async () => {
+    const wrapper = await mountComponent({ exportOptions: [] })
+    await wrapper.get('[data-testid="export-button"]').trigger('click')
+    expect(wrapper.find('[data-testid="export-dropdown"]').exists()).toBe(false)
+  })
+
+  it('supports keyboard Enter and Space selection on menu options', async () => {
+    const wrapper = await mountComponent()
+    await wrapper.get('[data-testid="export-button"]').trigger('click')
+    await wrapper.get('[data-testid="export-option-0"]').trigger('keydown', { key: 'Enter' })
+    expect(wrapper.emitted()['update:selectExportType'][0]).toEqual([ExportFormat.PDF])
+
+    await wrapper.get('[data-testid="export-button"]').trigger('click')
+    await wrapper.get('[data-testid="export-option-1"]').trigger('keydown', { key: ' ' })
+    expect(wrapper.emitted()['update:selectExportType'][1]).toEqual([ExportFormat.PPT])
+  })
+
+  it('closes open dropdown when isDisabled becomes true', async () => {
+    const wrapper = await mountComponent({ isDisabled: false })
+    await wrapper.get('[data-testid="export-button"]').trigger('click')
+    expect(wrapper.find('[data-testid="export-dropdown"]').exists()).toBe(true)
+
+    await wrapper.setProps({ isDisabled: true })
+    expect(wrapper.find('[data-testid="export-dropdown"]').exists()).toBe(false)
+  })
 })

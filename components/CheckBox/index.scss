@@ -15,7 +15,9 @@
   /* ---------- Base Checkbox Box ---------- */
   .vz\:checkbox-box {
     @apply vz:w-5 vz:h-5 vz:rounded vz:border-2 vz:border-black 
-      vz:relative vz:flex vz:items-center vz:justify-center vz:transition-all vz:duration-150;
+      vz:relative vz:flex vz:items-center vz:justify-center;
+    /* Transition only border/shadow to avoid gradient flicker from transition-all */
+    transition: border-color 150ms ease, box-shadow 150ms ease;
   }
 
   /* ---------- Checked State ---------- */

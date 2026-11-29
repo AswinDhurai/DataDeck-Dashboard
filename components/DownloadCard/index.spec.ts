@@ -74,4 +74,12 @@ describe('DownloadCard', () => {
     await triggerClick(wrapper, 'retry-icon')
     expect(wrapper.emitted('retry')).toBeTruthy()
   })
+
+  it('passes error color to ProgressBar when failed and hides retry when completed', async () => {
+    const failedWrapper = await getWrapperAndWaitForStatus(Status.Failed)
+    expect(failedWrapper.get('[data-testid="fillBar"]').classes()).toContain('vz:bg-error')
+
+    const completedWrapper = await getWrapperAndWaitForStatus(Status.Completed)
+    expect(completedWrapper.find('[data-testid="retry-icon"]').exists()).toBe(false)
+  })
 })

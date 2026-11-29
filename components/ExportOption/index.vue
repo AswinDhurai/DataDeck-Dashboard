@@ -1,48 +1,58 @@
 <template src="./index.html"></template>
 
 <script setup lang="ts">
-    // imports
-    // 1. Types Imports
-    import type { Props, Emits} from './types'
-    import { ExportFormat } from './types'
-    import { selectedFormat } from './constants';
+import type { Props, Emits } from './types'
+import { ExportFormat } from './types'
 
-    // Props
-    const props = defineProps<Props>()
+const props = defineProps<Props>()
+const emit = defineEmits<Emits>()
 
-    // Emits
-    const emit = defineEmits<Emits>()
+const isOpen = ref(false)
+const dropdownRef = ref<HTMLElement | null>(null)
 
-    // Refs
-    const isOpen = ref(false)
-    const dropdownRef = ref<HTMLElement | null>(null)
+function toggleDropdown() {
+  if (props.isDisabled || !props.exportOptions || props.exportOptions.length === 0) {
+    isOpen.value = false
+    return
+  }
+  isOpen.value = !isOpen.value
+}
 
-    // Reactive or Side-Effect Methods
-    function toggleDropdown() {
-      isOpen.value = !isOpen.value
+function selectOption(value: ExportFormat) {
+  emit('update:selectExportType', value)
+  isOpen.value = false
+}
+
+function handleClickOutside(event: MouseEvent) {
+  if (!dropdownRef.value?.contains(event.target as Node)) {
+    isOpen.value = false
+  }
+}
+
+function handleKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape') {
+    isOpen.value = false
+  }
+}
+
+watch(
+  () => [props.isDisabled, props.exportOptions?.length],
+  ([disabled, len]) => {
+    if (disabled || !len) {
+      isOpen.value = false
     }
+  }
+)
 
-    function selectOption(value: ExportFormat) {
-        emit('update:selectExportType', value)
-        isOpen.value = false
-    }
-    // Handle click outside
-    function handleClickOutside(event: MouseEvent) {
-        if (!dropdownRef.value?.contains(event.target as Node)) {
-            isOpen.value = false
-        }
-    }
+onMounted(() => {
+  document.addEventListener('click', handleClickOutside, true)
+  document.addEventListener('keydown', handleKeydown)
+})
 
-    //Lifecycle hooks
-    onMounted(() => {
-    document.addEventListener('click', handleClickOutside, true)
-    })
-
-    onBeforeUnmount(() => {
-    document.removeEventListener('click', handleClickOutside, true)
-    })
-
+onBeforeUnmount(() => {
+  document.removeEventListener('click', handleClickOutside, true)
+  document.removeEventListener('keydown', handleKeydown)
+})
 </script>
 
 <style scoped></style>
-

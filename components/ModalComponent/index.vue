@@ -5,7 +5,10 @@
     import type { Props, Emits } from './types'
     
     // Props
-    const props = defineProps<Props>()
+    const props = withDefaults(defineProps<Props>(), {
+      open: true,
+      hideDefaultActions: false,
+    })
  
     // Emits
     const emit = defineEmits<Emits>() 

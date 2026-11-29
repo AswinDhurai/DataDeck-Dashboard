@@ -1,10 +1,9 @@
 import type { ButtonActionValue, ButtonTypeValue, ButtonVariantValue, IconButtonSizeValue } from "./constants";
 
 export type Props = {
-    // props types
-    buttonType: ButtonTypeValue,
+    buttonType?: ButtonTypeValue,
     iconButtonSize?: IconButtonSizeValue,
-    buttonVariant: ButtonVariantValue,
+    buttonVariant?: ButtonVariantValue,
     buttonAction?: ButtonActionValue,
-    disabled: boolean,
+    disabled?: boolean,
 }

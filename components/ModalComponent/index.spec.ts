@@ -72,4 +72,10 @@ describe('ModalComponent', () => {
     expect(getText(wrapper, 'modal-title')).toBe('Are you sure?')
     expect(getText(wrapper, 'modal-subtitle')).toBe('Deletes Permanently.')
   })
+
+  it('applies secondary and primary button variants to action buttons', async () => {
+    const wrapper = await mountComponent()
+    expect(wrapper.get('[data-testid="cancel-button"]').classes()).toContain('vz:btn-secondary')
+    expect(wrapper.get('[data-testid="confirm-button"]').classes()).toContain('vz:btn-primary')
+  })
 })

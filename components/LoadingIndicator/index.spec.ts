@@ -37,4 +37,10 @@ describe('LoadingIndicator.vue', () => {
       expect(wrapper.find('.test-slot').exists()).toBe(false)
     }
   })
+
+  it('renders DataLoadError message when status is "error"', () => {
+    const wrapper = mountComponent(LoadingStatus.Error)
+    expect(wrapper.text()).toContain('An error occurred')
+    expect(wrapper.text()).toContain('try again')
+  })
 })

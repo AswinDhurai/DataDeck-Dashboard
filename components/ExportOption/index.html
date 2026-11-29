@@ -1,24 +1,30 @@
-<div ref="dropdownRef" class="vz:absolute">
-  <Button 
+<div ref="dropdownRef" class="vz:relative vz:inline-block">
+  <Button
     data-testid="export-button"
     :buttonType="'normal'"
-    :variant="'primary'"
-    :disabled="isDisabled"
+    :buttonVariant="'primary'"
+    :disabled="Boolean(isDisabled)"
+    aria-haspopup="menu"
+    :aria-expanded="isOpen ? 'true' : 'false'"
     @click="toggleDropdown"
   >Export</Button>
 
   <ul
     data-testid="export-dropdown"
-    v-if="isOpen" 
-    class="vz:dropdown"
+    v-if="isOpen"
+    role="menu"
+    class="vz:dropdown vz:absolute vz:right-0 vz:bottom-full vz:mb-2 vz:min-w-full vz:bg-white vz:shadow-lg vz:z-30"
   >
     <li
       v-for="(option, index) in exportOptions"
-      :key="option.value"
+      :key="`${option.value}-${index}`"
+      role="menuitem"
+      tabindex="0"
       @click="selectOption(option.value)"
+      @keydown.enter.prevent="selectOption(option.value)"
+      @keydown.space.prevent="selectOption(option.value)"
       class="vz:dropdown-option"
       :data-testid="`export-option-${index}`"
     >{{ option.label }}</li>
-
   </ul>
 </div>

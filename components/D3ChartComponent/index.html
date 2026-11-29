@@ -1,0 +1,38 @@
+<div class="vz:relative vz:w-full vz:h-full vz:flex vz:items-center vz:justify-center vz:text-regular vz:rounded-lg vz:bg-white">
+  <svg
+    v-show="!fallbackMessage"
+    :id="props.chartId"
+    ref="svgElement"
+    class="vz:w-full vz:h-full"
+    data-testid="d3-chart-svg"
+  ></svg>
+  <p v-if="fallbackMessage" data-testid="d3-chart-fallback">{{ fallbackMessage }}</p>
+  <div
+    v-if="tooltip"
+    data-testid="d3-chart-tooltip"
+    class="vz:pointer-events-none vz:absolute vz:z-20"
+    :style="{
+      left: `${Math.min(tooltip.x + 12, 680)}px`,
+      top: `${Math.max(tooltip.y - 12, 8)}px`,
+      backgroundColor: tooltipStyle.backgroundColor,
+      border: `${tooltipStyle.borderWidth}px solid ${tooltipStyle.borderColor}`,
+      borderRadius: `${tooltipStyle.borderRadius}px`,
+      padding: `${tooltipStyle.padding[0]}px ${tooltipStyle.padding[1]}px`,
+      color: tooltipStyle.textColor,
+      fontFamily: tooltipStyle.fontFamily,
+      fontSize: `${tooltipStyle.fontSize}px`,
+      boxShadow: tooltipStyle.boxShadow,
+    }"
+  >
+    <div :style="{ fontWeight: 700, marginBottom: '4px', color: tooltipStyle.textColor }">
+      {{ tooltip.title }}
+    </div>
+    <div
+      v-for="(line, i) in tooltip.lines"
+      :key="i"
+      :style="{ color: tooltipStyle.mutedTextColor, lineHeight: '1.45' }"
+    >
+      {{ line }}
+    </div>
+  </div>
+</div>
