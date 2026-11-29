@@ -6,7 +6,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: false },
   ssr: false,
-  modules: ['@nuxt/icon','@nuxtjs/storybook','@nuxt/test-utils/module','@pinia/nuxt'],
+  modules: ['@nuxt/icon','@nuxtjs/storybook','@nuxt/test-utils/module','@pinia/nuxt','@vercel/analytics'],
   icon: {
     customCollections: [
       {
