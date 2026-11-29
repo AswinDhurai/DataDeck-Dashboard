@@ -135,6 +135,12 @@ export const useProductStore = defineStore('products', () => {
     try {
       const endpointMeta =
         DUMMYJSON_ENDPOINTS.find((e) => e.id === activeEndpoint.value) ?? DUMMYJSON_ENDPOINTS[0]
+        // console.log('Fetching data from endpoint:', await axios.get('https://dummyjson.com/auth/RESOURCE', {
+        //   headers: {
+        //     'Authorization': `Bearer ${token.value}`,
+        //     'Content-Type': 'application/json',
+        //   },
+        // }))
       const res = await axios.get(endpointMeta.url, {
         params: {
           limit: 8,
