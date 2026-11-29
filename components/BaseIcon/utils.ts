@@ -29,8 +29,11 @@ export async function validateIconName(iconName: string, fallBackIcon: string): 
   } 
 
   // check local
-  // let fallBackIconValue = isLocalIconExist(iconName);
-  // if(fallBackIconValue) return fallBackIconValue;
+  const localIcon = isLocalIconExist(iconName);
+  if (localIcon) {
+    iconCache.set(iconName, localIcon);
+    return localIcon;
+  }
 
   // or else fetch and check
   try {

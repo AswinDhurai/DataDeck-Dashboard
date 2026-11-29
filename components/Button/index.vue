@@ -44,30 +44,19 @@ const slots = useSlots();
 const syncButtonState = () => {
     setButtonVariant.value = isValidButtonVariant(props.buttonVariant) || ButtonVariantValue.Secondary;
     if (props.buttonType === 'icon') {
-        // type set
         setButtonType.value = ButtonTypeValue.Icon;
-
-        // size set
         setIconButtonSize.value = isValidIconButtonSize(props.iconButtonSize) || IconButtonSizeValue.Large;
-        
-        // variant set
-        if (props.buttonVariant === 'primary') { 
-            setButtonVariant.value = `icon-${ButtonVariantValue.Secondary}`; 
+        if (props.buttonVariant === 'primary') {
+            setButtonVariant.value = `icon-${ButtonVariantValue.Secondary}`;
         }
-
-        // icon value set
         const content = slots.default?.()?.[0]?.children;
-        
         if (typeof content !== 'string') {
             setIconButtonValue.value = 'ph:infinity-bold';
-        }
-        else {
+        } else {
             setIconButtonValue.value = content.trim();
         }
-    }
-    else {
+    } else {
         setButtonType.value = ButtonTypeValue.Normal;
-        // action set
         setButtonAction.value = isValidButtonAction(props.buttonAction) || ButtonActionValue.Click;
     }
 };

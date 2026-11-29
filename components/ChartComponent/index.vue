@@ -39,8 +39,7 @@ const initChart = () => {
     }
 
     if (chartInstance) {
-      chartInstance.dispose()
-      chartInstance = null
+      destroyChart()
     }
 
     fallbackMessage.value = ''
@@ -58,22 +57,40 @@ const resizeChart = () => {
 }
 
 const destroyChart = () => {
-  chartInstance?.dispose()
-  chartInstance = null
-  window.removeEventListener('resize', resizeChart)
+  try {
+    chartInstance?.dispose()
+  } catch {
+    // Canvas 2D contexts may be unavailable in test DOM environments during teardown.
+  } finally {
+    chartInstance = null
+    window.removeEventListener('resize', resizeChart)
+  }
 }
 
 let resizeObserver: ResizeObserver | null = null
+let resizeRafId: number | null = null
+
+const scheduleResize = () => {
+  if (resizeRafId !== null) cancelAnimationFrame(resizeRafId)
+  resizeRafId = requestAnimationFrame(() => {
+    resizeRafId = null
+    resizeChart()
+  })
+}
 
 //Lifecycle hooks
 onMounted(() => {
   initChart()
   if (typeof ResizeObserver !== 'undefined' && chartContainer.value) {
-    resizeObserver = new ResizeObserver(() => resizeChart())
+    resizeObserver = new ResizeObserver(scheduleResize)
     resizeObserver.observe(chartContainer.value)
   }
 })
 onBeforeUnmount(() => {
+  if (resizeRafId !== null) {
+    cancelAnimationFrame(resizeRafId)
+    resizeRafId = null
+  }
   resizeObserver?.disconnect()
   resizeObserver = null
   destroyChart()

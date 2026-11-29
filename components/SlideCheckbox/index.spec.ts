@@ -117,4 +117,16 @@ describe('SlideCheckbox Component', () => {
     expect(checkedWrapper.get('[role="checkbox"]').attributes('aria-checked')).toBe('true')
     expect(checkedWrapper.get('[role="checkbox"]').classes()).toContain('vz:border-border-hover')
   })
+
+  it('supports keyboard Space and Enter toggling unless disabled', async () => {
+    const wrapper = await mountComponent({ checked: false, disabled: false })
+    const box = wrapper.get('[role="checkbox"]')
+    await box.trigger('keydown', { key: ' ' })
+    await box.trigger('keydown', { key: 'Enter' })
+    expect(wrapper.emitted()['update:checked']).toEqual([[true], [true]])
+
+    const disabledWrapper = await mountComponent({ checked: false, disabled: true })
+    await disabledWrapper.get('[role="checkbox"]').trigger('keydown', { key: ' ' })
+    expect(disabledWrapper.emitted()['update:checked']).toBeFalsy()
+  })
 })

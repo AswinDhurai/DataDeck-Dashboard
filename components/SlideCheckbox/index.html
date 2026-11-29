@@ -1,31 +1,11 @@
-<!-- <div class="vz:relative vz:w-full vz:h-full vz:rounded-sm">
-
-  <ChartComponent data-testid="chart-testid"
-    :options="props.options"
-    :chart-id="props.chartId"
-    class="vz:w-full vz:h-full vz:pointer-events-none"
-  />
-
-
-  <div
-    class="vz:absolute vz:inset-0 vz:z-10"
-    @click="toggleChecked"
-  ></div>
-
-
-  <CheckBox data-testid="checkbox-testid"
-    v-model="internalChecked"
-    v-bind="attrs"
-    class="vz:absolute vz:top-0 vz:right-0 vz:z-20"
-    @click.stop
-  />
-</div> -->
-
   <div
     role="checkbox"
     :aria-checked="internalChecked ? 'true' : 'false'"
     :aria-disabled="disabled ? 'true' : 'false'"
-    class="vz:relative vz:w-full vz:h-full vz:rounded-xl vz:transition-all vz:bg-white"
+    :tabindex="disabled ? -1 : 0"
+    @keydown.space.prevent="toggleChecked"
+    @keydown.enter.prevent="toggleChecked"
+    class="vz:relative vz:w-full vz:h-full vz:rounded-xl vz:bg-white vz:outline-none vz:overflow-hidden"
     :class="[
       internalChecked
         ? 'vz:border-8 vz:border-border-hover'
@@ -33,13 +13,30 @@
       disabled ? 'vz:opacity-50 vz:cursor-not-allowed' : 'vz:cursor-pointer'
     ]"
   >
-    <!-- Chart with pointer-events disabled -->
-    <ChartComponent
-      data-testid="chart-testid"
-      :options="props.options"
-      :chart-id="props.chartId"
+    <component
+      :is="props.templateId ? SlideTemplateFrame : 'div'"
+      v-bind="props.templateId
+        ? { templateId: props.templateId, title: props.title || '', slideNumber: props.slideNumber, totalSlides: props.totalSlides, showFooter: true }
+        : { class: 'vz:w-full vz:h-full' }"
       class="vz:w-full vz:h-full vz:pointer-events-none"
-    />
+    >
+      <D3ChartComponent
+        v-if="props.renderer === 'd3'"
+        :key="`slide-d3-${props.chartId}`"
+        data-testid="chart-testid"
+        :config="props.d3Config"
+        :chart-id="props.chartId"
+        class="vz:w-full vz:h-full vz:pointer-events-none"
+      />
+      <ChartComponent
+        v-else
+        :key="`slide-ec-${props.chartId}`"
+        data-testid="chart-testid"
+        :options="props.options"
+        :chart-id="props.chartId"
+        class="vz:w-full vz:h-full vz:pointer-events-none"
+      />
+    </component>
 
     <!-- Click layer (captures clicks for toggle) -->
     <div

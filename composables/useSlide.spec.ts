@@ -4,6 +4,9 @@ import { useSlideStore } from './useSlide'
 
 describe('useSlideStore', () => {
   beforeEach(() => {
+    if (typeof sessionStorage !== 'undefined') {
+      sessionStorage.clear()
+    }
     setActivePinia(createPinia())
   })
 
@@ -40,5 +43,41 @@ describe('useSlideStore', () => {
 
     store.setChartStatus('chart-0', false)
     expect(store.chartSelectionMap.get('chart-0')).toBe(false)
+  })
+
+  it('persists selection state across store re-creation via sessionStorage', () => {
+    const store1 = useSlideStore()
+    store1.initializeChartMap(3)
+    store1.setChartStatus('chart-1', false)
+
+    setActivePinia(createPinia())
+    const store2 = useSlideStore()
+    expect(store2.chartSelectionMap.get('chart-0')).toBe(true)
+    expect(store2.chartSelectionMap.get('chart-1')).toBe(false)
+    expect(store2.chartSelectionMap.get('chart-2')).toBe(true)
+  })
+
+  it('stores and persists group chart type preferences', () => {
+    const store1 = useSlideStore()
+    expect(store1.getGroupChartType('group-categorical', 'pie')).toBe('pie')
+
+    store1.setGroupChartType('group-categorical', 'sunburst')
+    expect(store1.getGroupChartType('group-categorical', 'pie')).toBe('sunburst')
+
+    setActivePinia(createPinia())
+    const store2 = useSlideStore()
+    expect(store2.getGroupChartType('group-categorical', 'pie')).toBe('sunburst')
+  })
+
+  it('stores and persists slideTemplate preference across store re-creation', () => {
+    const store1 = useSlideStore()
+    expect(store1.slideTemplate).toBe('executive-slate')
+
+    store1.setSlideTemplate('split-sidebar')
+    expect(store1.slideTemplate).toBe('split-sidebar')
+
+    setActivePinia(createPinia())
+    const store2 = useSlideStore()
+    expect(store2.slideTemplate).toBe('split-sidebar')
   })
 })
