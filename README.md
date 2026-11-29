@@ -41,7 +41,7 @@ A Nuxt 3 web application for building interactive data visualization decks, pres
 ### Prerequisites
 
 - Node.js (LTS recommended)
-- `npm`, `pnpm`, `yarn`, or `bun`
+- `npm`
 
 ### Installation
 
