@@ -67,10 +67,6 @@
     <!-- Hero Section -->
     <main class="vz:flex-1">
       <section class="vz:max-w-6xl vz:mx-auto vz:px-6 vz:pt-16 vz:pb-12 vz:text-center">
-        <div class="vz:inline-flex vz:items-center vz:gap-2 vz:px-3 vz:py-1 vz:rounded-full vz:bg-indigo-50 vz:border vz:border-indigo-200 vz:text-indigo-700 vz:text-xs vz:font-semibold vz:mb-6">
-          <span class="vz:w-2 vz:h-2 vz:rounded-full vz:bg-indigo-600"></span>
-          17 Interactive Charts • 5 Live Datasets • High-DPI PPTX &amp; PDF
-        </div>
 
         <h1 class="vz:text-4xl vz:md:text-5xl vz:font-extrabold vz:tracking-tight vz:text-slate-900 vz:max-w-3xl vz:mx-auto vz:leading-tight">
           Turn live API data into presentation-ready decks in seconds
